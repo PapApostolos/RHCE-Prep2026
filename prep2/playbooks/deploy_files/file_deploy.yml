@@ -1,0 +1,34 @@
+---
+- name: Deploy files to remote hosts
+  hosts: "{{ ans_hosts | default ('WORK_SERVERS:!rhel_server_work1:!rhel_server_work2') }}"
+
+  become: true
+  tags: copy_files
+
+  gather_facts: false
+  force_handlers: true
+
+  tasks:
+    - name: Ensure MOTD file is deployed
+      ansible.builtin.copy:
+        src: ./files/motd_file.txt
+        dest: /etc/motd
+        mode: "0644"
+
+- name: Fetch files from remtoe hosts
+  hosts: "{{ ans_hosts | default('WORK_SERVERS:!rhel_server_work1:!rhel_server_work2') }}"
+
+  become: true
+  tags: fetch_files
+
+  gather_facts: false
+  force_handlers: true
+
+  tasks:
+
+    - name: Fetch metadata from '{{ inventory_hostname }}'
+      ansible.builtin.fetch:
+        src: /home/rhel-apap/server.info
+        dest: ./collected_files
+
+...
