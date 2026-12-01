@@ -1,0 +1,38 @@
+---
+- name: Upadte context of a file
+  hosts: "{{ ans_hosts | default('IBM_SERVERS:!rhel_server_ibm1') }}"
+  
+  become: true
+
+  gather_facts: false
+  force_handlers: true
+
+  tasks: 
+
+    - name: Ensure line in motd file
+      notify: Fetch modified file
+      ansible.builtin.lineinfile:
+        path: /etc/motd
+        line: "The '{{ inventory_hostname }}' is managed by ansible!"
+        state: absent
+
+    - name: Ensure text-msg in motd file
+      notify: Fetch modified file
+      ansible.builtin.blockinfile:
+        path: /etc/motd
+        marker: "# {mark} block"
+        marker_begin: START
+        marker_end: END
+        block: | 
+          The '{{ inventory_hostname }}' belongs to:
+          - {{ group_names }}
+
+  handlers:
+    - name: Fetch modified file
+      ansible.builtin.fetch:
+          src: /etc/motd
+          dest: ./collected_files/
+          flat: true
+  
+...
+
