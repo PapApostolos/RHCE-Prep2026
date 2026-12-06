@@ -1,0 +1,16 @@
+# playbooks/content_at_scale/tasks/
+---
+- name: Ensure dnf package at specified state
+  ansible.builtin.dnf:
+    name: "{{ ans_pkg_name }}"
+    state: "{{ ans_pkg_state }}"
+
+- name: Ensure service in specified state
+  when: ans_pkg_state in [ 'latest', 'present' ]
+  ansible.builtin.systemd_service:
+    name: "{{ ans_pkg_name }}"
+    state: started
+    enabled: true
+
+...
+
