@@ -2,3 +2,5 @@
 *secrets*
 *SECRETS*
 .vscode
+prep2/roles/*
+!prep2/roles/requirements.yml
