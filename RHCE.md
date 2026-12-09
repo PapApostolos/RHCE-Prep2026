@@ -1,6 +1,7 @@
 
-## Pre-Start
+# Introcutory concepts
 
+## Podman
 .devcontainer:
  -  "image": "ghcr.io/ansible/community-ansible-dev-tools:latest",
 
@@ -13,6 +14,15 @@ podman images:
 - registry.redhat.io/ubi8/ubi                                           latest
 
 
+# MAIN
+
+## ROLES
+
+![alt text](image.png)
+
+# Post
+
+### ALIAS
 alias ad="ansible-doc";
 alias ac="ansible-config";
 alias ai="ansible-inventory";
@@ -21,3 +31,7 @@ alias anck="ansible-navigator -m stdout --check";
 alias ansck="ansible-navigator -m stdout --sytanx-check";
 export ansible_config="/mnt/c/users/apostolospapatheodor/desktop/redhat/rhce/prep-win1/ansible.cfg";
 export ANSIBLE_CONFIG="/mnt/c/Users/ApostolosPapatheodor/Desktop/RedHat/RHCE/RHCE-Prep2026/prep1/ansible.cfg";
+
+# MAIN
+
+##
