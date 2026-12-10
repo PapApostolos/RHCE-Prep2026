@@ -1,6 +1,8 @@
 ---
 - name: RedHatGov.kvm_vm
 
+- src: RedHatOfficial.rhel8_cis_workstation_l1
+
 - name: RedHatGov.copy_local_pub_key
   src: file:///mnt/c/Users/ApostolosPapatheodor/Desktop/RedHat/RHCE/RHCE-Prep2026/prep2/ansible-copy-local-pub-key-master.tar
 
