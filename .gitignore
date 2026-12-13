@@ -1,7 +1,12 @@
 *.log*
+.vscode
+
 *secrets*
 *SECRETS*
 *SECRET_TOKEN*
-.vscode
+
 prep2/roles/*
+prep2/collections/*
+
 !prep2/roles/requirements.yml
+!prep2/collections/requirements.yml

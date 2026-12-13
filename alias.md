@@ -8,6 +8,8 @@ alias ac="ansible-config"
 alias ai="ansible-inventory"
 alias an="ansible-navigator"
 alias anm="ansible-navigator -m stdout"
+alias an_ee="ansible-navigator --eei registry.redhat.io/ansible-automation-platform-27/ee-minimal-rhel9:2.16 "
+
 alias c=clear;
 c
 
