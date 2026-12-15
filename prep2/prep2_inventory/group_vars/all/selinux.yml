@@ -1,0 +1,22 @@
+---
+selinux_state: enforcing
+selinux_reboot_required: true
+
+selinux_restore_dirs:
+  - /home/ans_user/RHCE/selinux
+
+selinux_fcontexts:
+  - target: '/home/ans_user/RHCE/selinux(/.*)?'
+    setype: 'user_home_dir_t' #  [user_home_dir_t, user_home_dir_t]
+    ftype: d
+    state: present
+
+selinux_booleans:
+  - name: httpd_can_sendmail
+    state: true
+    persistent: false
+  - name: httpd_can_network_connect
+    state: true
+    persistent: false
+
+...

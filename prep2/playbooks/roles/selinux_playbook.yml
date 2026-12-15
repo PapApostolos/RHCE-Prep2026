@@ -1,0 +1,20 @@
+---
+- name: Ensure 'selinux-role' configuration.
+  hosts: "{{ ans_hosts | default('IBM_SERVERS') }}"
+
+  become: true
+
+  gather_facts: false
+  force_handlers: true
+
+  handlers:
+    - name: Reboot server
+      ansible.builtin.reboot:
+
+  tasks:
+    - name: Ensure import of 'selinux role'
+      notify: Reboot server
+      ansible.builtin.import_role:
+        name: redhat.rhel_system_roles.selinux
+
+...
