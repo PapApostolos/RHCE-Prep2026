@@ -1,0 +1,41 @@
+---
+- name: Ensure package installation
+  hosts: "{{ ans_hosts | default('WORK_SERVERS:!rhel_server_work2:!rhel_server_work3:!rhel_server_work4') }}"
+
+  become: true
+  gather_facts: false
+  force_handlers: true
+
+  vars:
+    ans_pkgs:
+      - tree
+      - httpd
+
+    ans_state: present
+
+    ans_display_all_facts: false
+
+  tasks:
+
+    - name: Ensure package installation
+      ansible.builtin.dnf:
+        name: "{{ ans_pkgs }}"
+        state: "{{ ans_state }}"
+
+    - name: Ensure package facts collection
+      ansible.builtin.package_facts:
+
+    - name: Display all package-facts
+      when: ans_display_all_facts
+      ansible.builtin.debug:
+        var: ansible_facts['packages']['NetworkManager']
+
+    - name: Display install package-facts
+      loop: "{{ ans_pkgs }}"
+      loop_control:
+        label: "Pkg: {{ item }}"
+      ansible.builtin.debug:
+        var: ansible_facts['packages'][item]
+
+
+...
