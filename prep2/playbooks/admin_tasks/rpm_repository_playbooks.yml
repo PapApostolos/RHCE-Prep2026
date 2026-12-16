@@ -1,0 +1,22 @@
+---
+- name: Enable third party repositories
+  hosts: "{{ ans_hosts | default('rhel_server_work2') }}"
+
+  become: true
+
+  gather_facts: false
+  force_handlers: true
+
+  vars:
+    ans_repo:
+    ans_repo_url: https://dl.fedoraproject.org/pub/epel/epel-release-latest-10.noarch.rpm
+
+  tasks:
+    - name: Ensure installation of rpm repository '{{ ans_repo }}'
+      ansible.builtin.yum_repository:
+        name: "{{ ans_repo }}"
+        description: "Ansible Installed Repo"
+        baseurl: "{{ ans_repo_url }}"
+        gpgcheck: no
+
+...

@@ -1,0 +1,42 @@
+---
+- name: Subcription manager playbook
+  hosts: "{{ ans_hosts | default('rhel_server_work1') }}"
+
+  become: true
+
+  gather_facts: false
+  force_handlers: true
+
+  vars:
+    ans_enable_repo: true
+    ans_register_server: true
+
+  tasks:
+
+    - name: Ensure servers are registered
+      when: ans_register_server
+      vars:
+        rhc_auth:
+          login:
+            username: "papapostolis"
+            password: !vault |
+              $ANSIBLE_VAULT;1.1;AES256
+              63356133366133383863323564656436353436623136363238663731333731303231343161353232
+              6331636338376264613136663235346531356162396233620a316638393837326565366537653731
+              61613766343964626363383336666464353963363536663965656433613066303033646539336464
+              6533383832616139650a363234323766643732643939373766663162383036656565376265643961
+              3164
+      ansible.builtin.import_role:
+        name: redhat.rhel_system_roles.rhc
+
+    - name: Ensure repos are enabled
+      when: ans_enable_repo
+      vars:
+        rhc_repositories:
+          - {name: "rhel-9-for-x86_64-baseos-rpms", state: enabled}
+          - {name: "rhel-9-for-x86_64-appstream-rpms", state: enabled}
+      ansible.builtin.include_role:
+        name: redhat.rhel_system_roles.rhc
+
+
+...
