@@ -8,17 +8,19 @@
   force_handlers: true
 
   vars:
-    ans_repo: ans_epel
-    ans_state: present
+    ans_repo_name: ans_epel
+    ans_repo_state: present
+    ans_repo_enabled: true
     ans_repo_url: https://dl.fedoraproject.org/pub/epel/epel-release-latest-10.noarch.rpm
 
   tasks:
     - name: Ensure installation of rpm repository '{{ ans_repo }}'
       register: ans_repo_result
       ansible.builtin.yum_repository:
-        name: "{{ ans_repo }}"
-        state: "{{ ans_state }}"
-        description: "{{ ans_repo }} installed by Ansible"
+        name: "{{ ans_repo_name }}"
+        state: "{{ ans_repo_state }}"
+        enabled: "{{ ans_repo_enabled }}"
+        description: "{{ ans_repo_name }} installed by Ansible"
         baseurl: "{{ ans_repo_url }}"
         gpgcheck: no
 
