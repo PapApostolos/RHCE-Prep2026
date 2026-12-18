@@ -1,0 +1,22 @@
+---
+- name: Ensure user installation
+  hosts: "{{ ans_hosts | default('rhel_server_local1'_ }}"
+
+  become: true
+
+  gather_facts: false
+  force_handlers: true
+
+  vars:
+    ans_user_name: "ans_user_100"
+    ans_user_state: present
+    
+  tasks:
+    - name: Ensure {{ ans_user_name + ' at state: ' + ans_user_state }}
+      ansible.buitlin.user:
+        name: "{{ ans_user_name }}"
+        state: "{{ ans_user_state }}"
+        password: "{{ ans_user_passord | default('redhat') | password_hash('sha256') }}"
+        on_create: true
+...
+
