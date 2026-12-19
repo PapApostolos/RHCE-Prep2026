@@ -11,15 +11,33 @@
     ans_user_name: devops_user
     ans_user_state: present
 
+    ans_group_list:
+      - name: sysadmins
+        state: present
+      - name: auditors
+        state: present
+
   tasks:
+
+    - name: "Ensure desired groups are created for 'ans_group_list'"
+      loop: "{{ ans_group_list }}"
+      loop_control:
+        label: "{{ item['name'] }}"
+      ansible.builtin.group:
+        name: "{{ item['name'] }}"
+        state: "{{ item['state'] }}"
+
     - name: "Ensure {{ ans_user_name + ' at state: ' + ans_user_state }}"
       register: ans_user_result
       ansible.builtin.user:
         name: "{{ ans_user_name }}"
         state: "{{ ans_user_state }}"
         generate_ssh_key: true
-        password: "{{ ans_user_password | default('redhat') | password_hash('sha256') }}"
+        groups:
+          - "{{ ans_group_list[0]['name'] }}"
+          - "{{ ans_group_list[1]['name'] }}"
         update_password: 'on_create'
+        password: "{{ ans_user_password | default('redhat') | password_hash('sha256') }}"
 
     - name: Display results of user '{{ ans_user_name }}'
       ansible.builtin.debug:
