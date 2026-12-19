@@ -1,6 +1,6 @@
 ---
 - name: Ensure user installation
-  hosts: "{{ ans_hosts | default('rhel_server_local1'_ }}"
+  hosts: "{{ ans_hosts | default('rhel_server_local1') }}"
 
   become: true
 
@@ -8,15 +8,21 @@
   force_handlers: true
 
   vars:
-    ans_user_name: "ans_user_100"
+    ans_user_name: devops_user
     ans_user_state: present
-    
+
   tasks:
-    - name: Ensure {{ ans_user_name + ' at state: ' + ans_user_state }}
-      ansible.buitlin.user:
+    - name: "Ensure {{ ans_user_name + ' at state: ' + ans_user_state }}"
+      register: ans_user_result
+      ansible.builtin.user:
         name: "{{ ans_user_name }}"
         state: "{{ ans_user_state }}"
-        password: "{{ ans_user_passord | default('redhat') | password_hash('sha256') }}"
-        on_create: true
+        generate_ssh_key: true
+        password: "{{ ans_user_password | default('redhat') | password_hash('sha256') }}"
+        update_password: 'on_create'
+
+    - name: Display results of user '{{ ans_user_name }}'
+      ansible.builtin.debug:
+        var: ans_user_result
 ...
 
