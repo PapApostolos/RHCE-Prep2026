@@ -1,3 +1,5 @@
+LESS=-XF
+
 # ALIAS
 cd prep2;
 export LESS='-XF';
