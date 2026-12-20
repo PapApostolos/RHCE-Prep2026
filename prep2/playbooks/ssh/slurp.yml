@@ -1,0 +1,25 @@
+---
+- name: Ensure host-to-host communication
+  hosts: "{{ ansible_hosts | default('rhel_server_local2') }}"
+
+  become: true
+
+  gather_facts: false
+  force_handlers: true
+
+  vars:
+    ans_ssh_key: /home/rhel-apap/.ssh/id_ed25519.pub
+  tasks:
+
+    - name: Ensure
+      register: ssh_key_result
+      ansible.builtin.slurp:
+        src: "{{ ans_ssh_key }}"
+
+    - name: Display remote public key
+      ansible.builtin.debug:
+        msg: |
+          Decoding SSH Key: "{{ ssh_key_result['content'] | b64decode}}"
+          Encoding SSH Key: "{{ ssh_key_result['content'] }}"
+...
+
