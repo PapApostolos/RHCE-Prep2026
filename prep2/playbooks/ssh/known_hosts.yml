@@ -1,14 +1,14 @@
 ---
 - name: Ensure host-to-host communication
-  hosts: "{{ ansible_hosts | default('LOCAL_SERVERS') }}"
+  hosts: "{{ target_group | default('IBM_SERVERS') }}"
 
   become: true
 
-  gather_facts: false
+  gather_facts: true
   force_handlers: true
 
   vars:
-    ssh_public_key: /etc/ssh/ssh_host_rsa_key.pub
+    ssh_public_key: /etc/ssh/ssh_host_ed25519_key.pub
 
   tasks:
 
@@ -18,16 +18,22 @@
         path: "{{ ssh_public_key }}"
 
     - name: Ensure retrieval of the key if exists
-      when: ssh_public_key_result['stat'] is defined
+      when: ssh_public_key_result['stat']['exists'] is defined
       register: slurped_key
       ansible.builtin.slurp:
         src: "{{ ssh_public_key }}"
 
     - name: Ensure deployment of collected keys to the global known hosts files
-      when: ssh_public_key_result['stat'] is defined
-      ansible.builtin.debug:
-        msg: |
-          Resutl: "{{ ssh_public_key_result }}"
-
+      loop: "{{ groups[target_group | default('IBM_SERVERS')] }}"
+      loop_control:
+        label: "{{ item }}"
+      when:
+        - hostvars[item]['slurped_key'] is defined
+      ansible.builtin.known_hosts:
+        name: "{{ hostvars[item]['ansible_facts']['default_ipv4']['address'] }}"
+        path: /etc/ssh/ssh_known_hosts
+        key: >-
+          {{ hostvars[item]['ansible_facts']['fqdn'] }},{{ hostvars[item]['ansible_facts']['default_ipv4']['address'] }}
+          {{ hostvars[item]['slurped_key']['content'] | b64decode | trim }}
+        state: present
 ...
-
