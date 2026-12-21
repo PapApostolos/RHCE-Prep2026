@@ -1,18 +1,29 @@
 ---
 - name: Ensure ssh-key to remote hsots
-  hosts: "{{ ans_hots | default('LOCAL_SERVERS') }}"
+  hosts: "{{ target_hosts | default('IBM_SERVERS') }}"
 
   become: true
 
-  gather_facts: true
+  gather_facts: false
   force_handlers: true
 
   vars:
-    ans_
+    ans_user: rhel-apap
 
 
   tasks:
-    - name:  
+    - name: Ensure retrieval of remote key
+      ansible.builtin.fetch:
+        src: /home/{{ ans_user }}/.ssh/id_ed25519.pub
+        dest: ./pub_keys/{{ inventory_hostname }}/
+        flat: true
+
+    - name: Ensure deployment of remote keys
+      loop: "{{ groups['IBM_SERVERS'] }}"
+      ansible.posix.authorized_key:
+        user: "{{ ans_user }}"
+        state: present
+        key: "{{ lookup('ansible.builtin.file', './pub_keys/' + item + '/id_ed25519.pub' ) }}"
+
 
 ...
-
