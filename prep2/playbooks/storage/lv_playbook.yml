@@ -1,0 +1,16 @@
+---
+- name: Ensure createion of logical volumes
+  hosts: "{{ target_hosts | default('WORK_SERVERS') }}"
+
+  become: true
+
+  gather_facts: false
+  force_handlers: true
+
+  vars:
+  
+  tasks:
+    - name: Ensure partition creation
+
+...
+
