@@ -1,0 +1,25 @@
+---
+- name: Mount file system
+  hosts: "{{ target_hosts | default('rhel_server_ibm1') }}"
+
+  become: true
+
+  gather_facts: false
+  force_handlers: true
+
+  vars:
+    my_path: /mnt/prt
+    my_src: /dev/sdb2
+    my_fstype: xfs
+    my_state: present
+
+  tasks:
+    - name: Ensure "{{ my_src + ' is on state ' + my_state }}"
+      ansible.posix.mount:
+        src: "{{ my_src }}"
+        path: "{{ my_path }}"
+        fstype: "{{ my_fstype }}"
+        state: "{{ my_state }}"
+
+
+...
