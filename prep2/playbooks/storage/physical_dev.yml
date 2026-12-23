@@ -1,0 +1,24 @@
+---
+- name: Storage mangement with 'redhat.rhel_system_roles'
+  hosts: "{{ target_hosts | default('rhel_server_ibm2') }}"
+
+  become: true
+
+  gather_facts: false
+  force_handlers: true
+
+  vars:
+    storage_volumes:
+      - name: Storage_Vol_sdc
+        type: disk
+        disks:
+          - /dev/sdc
+        mount_point: /mnt/storage_volumes
+        fs_label: xfs
+  tasks:
+
+    - name: Ensure fs management with storage role
+      ansible.builtin.import_role:
+          name: redhat.rhel_system_roles.storage
+
+...
