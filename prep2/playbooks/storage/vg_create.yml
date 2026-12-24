@@ -1,0 +1,39 @@
+---
+- name: Ensure Volume group and lvol created
+  hosts: "{{ target_hosts | default('rhel_server_work1') }}"
+
+  become: true
+
+  gather_facts: false
+  force_handlers: true
+
+  vars:
+    ans_state: absent
+    ans_mount_point: /mnt/ans_lv1
+    storage_pools:
+      - name: ans_vg1
+        disks:
+          - sdc1
+          - sdc2
+        state: "{{ ans_state }}"
+        volumes:
+          - name: ans_lv1
+            size: "500 MiB"
+            mount_point: "{{ ans_mount_point }}"
+            fs_type: xfs
+            state: "{{ ans_state }}"
+
+  tasks:
+
+    - name: Ensure directory '{{ ans_mount_point }}'
+      ansible.builtin.file:
+        path: "{{ ans_mount_point }}"
+        state: directory
+        mode: "0755"
+
+
+    - name: Ensure volume group creation
+      ansible.builtin.include_role:
+        name: redhat.rhel_system_roles.storage
+
+...
