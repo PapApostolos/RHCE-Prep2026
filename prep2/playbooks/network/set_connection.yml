@@ -1,0 +1,30 @@
+---
+- name: Set connection to remote_server
+  hosts: "{{ target_hosts | default('rhel_server_local1') }}"
+
+  gather_facts: false
+
+  become: true
+  force_handlers: true
+
+  vars:
+    my_ni_name: ans_interface
+
+    network_provider: nm
+    network_connections:
+      - name: "{{ my_ni_name }}"
+        interface_name: enp1s0
+        type: ethernet
+        ip:
+          address:
+            - 192.0.2.25/24
+        state: down
+
+  tasks:
+
+    - name: Ensure connection set through 'redhat.rhel_system_roles.network'
+      ansible.builtin.import_role:
+        name: redhat.rhel_system_roles.network
+
+...
+

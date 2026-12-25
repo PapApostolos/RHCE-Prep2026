@@ -1,0 +1,37 @@
+---
+- name: Configure networking on remote hosts
+  hosts: "{{ target_hosts | default('rhel_server_local1') }}"
+
+  gather_facts: true
+
+  become: true
+  force_handlers: true
+
+  vars:
+
+
+  tasks:
+
+    - name: Display ansible network information for '{{ inventory_hostname }}'
+      loop:
+        - inventory_hostname
+        - ansible_host
+        - ansible_connection
+        - ansible_port
+      ansible.builtin.debug:
+        var: "{{ item }}"
+
+    - name: Gather network information for '{{ inventory_hostname }}'
+      loop:
+        - fqdn
+        - domain
+        - nodename
+        - interfaces
+        - dns
+        - all_ipv4_addresses
+        - all_ipv6_addresses
+      ansible.builtin.debug:
+        var: ansible_facts[ item ]
+
+...
+
