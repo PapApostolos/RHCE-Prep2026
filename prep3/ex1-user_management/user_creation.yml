@@ -1,0 +1,24 @@
+---
+- name: Create test users to remote hosts
+  hosts: "{{ target_host | default('all') }}"
+
+  become: false
+  become_user: root
+
+  gather_facts: false
+  force_handlers: true
+
+  vars:
+    test_users:
+      - name: tst_usr1
+      - name: tst_usr2
+
+  tasks:
+
+    - name: ensure creation of test_users
+      loop: "{{ test_users }}"
+      loop_control:
+        label: "{{ item.name }}"
+      ansible.builtin.user:
+          name: "{{ item.name }}"
+          password: "{{ 'redhat' | password_hash('sha256') }}"
