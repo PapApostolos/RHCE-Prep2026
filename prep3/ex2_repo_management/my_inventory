@@ -1,0 +1,9 @@
+[dev]
+172.20.10.10
+
+[prod]
+172.20.10.11
+
+[RHEL_SERVERS:children]
+dev
+prod
