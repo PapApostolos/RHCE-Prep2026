@@ -1,0 +1,12 @@
+ansible-navigator:
+  mode: stdout
+
+  playbook-artifact: 
+    enable: false
+  execution-environment:
+    container-engine: podman
+    image: registry.redhat.io/ansible-automation-platform-27/ee-minimal-rhel9:2.20
+    pull:
+      policy: missing
+      arguments:
+        - "--tls-verify=false"
