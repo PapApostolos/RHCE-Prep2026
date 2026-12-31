@@ -1,2 +1,6 @@
+[rhel_servers]
 192.168.2.6
 192.168.2.7
+
+[rhel_servers:vars]
+ansible_sudo_pass=qweasd
