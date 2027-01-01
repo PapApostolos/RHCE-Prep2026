@@ -1,0 +1,28 @@
+---
+- name: Configure encrypted usernames and password
+  hosts: all
+
+  become: true
+
+  gather_facts: true
+  force_handlers: true
+
+  vars:
+    user_name: ans_user1
+    user_state: present
+    user_password: !vault |
+          $ANSIBLE_VAULT;1.1;AES256
+          37343664316337663064303537366637383564346631306633326366646132666661663662653563
+          3537373333323463356363313862396233353534303866310a653232383061616436663366646465
+          31303130326230626165656135303131323838333438613938616436336439356433366564666331
+          3232643364323833350a666133326438323862653562366166623766356531656666333963343838
+          6533
+
+  tasks:
+    - name: Ensure  '{{ user_name ~ ' at state ' ~ user_state }}'
+      ansible.builtin.user:
+        name: "{{ user_name }}"
+        password: "{{ user_password | string | password_hash }}"
+        update_password: 'on_create'
+        state: "{{ user_state }}"
+...

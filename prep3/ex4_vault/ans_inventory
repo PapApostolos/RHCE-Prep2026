@@ -1,1 +1,5 @@
+[local]
 192.168.2.[6:7]
+
+[local:vars]
+ansible_become_password=qweasd
