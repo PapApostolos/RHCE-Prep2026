@@ -1,0 +1,32 @@
+---
+- name: Install software to remote hosts
+  hosts: all
+
+  become: true
+  remote_user: ans_user
+
+  gather_facts: false
+  force_handlers: true
+
+  vars:
+
+    ans_state: present
+
+    ans_pkgs:
+      - httpd
+      - nginx
+
+  tasks:
+
+    - name: Ensure software instasllation
+      loop: "{{ ans_pkgs }}"
+      ansible.builtin.dnf:
+        name: "{{ item }}"
+        state: "{{ ans_state }}"
+
+    - name: Ensure firewall rules applied
+      ansible.posix.firewalld:
+        service: https
+        state: enabled
+        permanent: true
+        immediate: true
