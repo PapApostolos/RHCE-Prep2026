@@ -8,6 +8,7 @@
 
 prep2/roles/*
 prep2/collections/*
+**/collections/*
 prep2/*vault*secret*
 
 !prep2/roles/requirements.yml
