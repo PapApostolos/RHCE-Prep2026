@@ -1,0 +1,39 @@
+---
+- name: Fact management
+  hosts: local
+
+  become: false
+
+  gather_facts: true
+  force_handlers: true
+
+  tasks:
+    - name: Dispaly host informaiton
+      ansible.builtin.debug:
+        msg:
+          - "Hostname_: {{ ansible_facts['hostname'] }}"
+          - "FQDN_____: {{ ansible_facts['fqdn'] }}"
+          - "Free Mem_: {{ ansible_facts['memfree_mb'] }}"
+          - "IPv4: {{ ansible_facts['default_ipv4']['address'] }} / Interface: {{ ansible_facts['default_ipv4']['interface'] }}"
+
+    - name: Ensure directory for storing facts exists
+      run_once: true
+      delegate_to: localhost
+      ansible.builtin.file:
+        path: ./ans_facts
+        state: directory
+        mode: "0755"
+
+    - name: Ensure custo facts are extracted
+      ansible.builtin.set_fact:
+        ans_network: "{{ ansible_facts['enp0s3']['ipv4'] }}"
+
+
+    - name: Ensure fact storage for remote host
+      delegate_to: localhost
+      ansible.builtin.copy:
+        content: |
+          "{{ ans_network | to_nice_yaml }}"
+        dest: ./ans_facts/{{ inventory_hostname }}.facts
+
+...
