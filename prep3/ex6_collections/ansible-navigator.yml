@@ -1,0 +1,17 @@
+---
+ansible-navigator:
+  mode: stdout
+  playbook-artifact:
+    enable: false
+  
+  execution-environment:
+    image: registry.redhat.io/ansible-automation-platform-26/ee-minimal-rhel9 
+    pull:
+      policy: missing
+      arguments:
+        - "--tls-verify=false"
+ 
+
+
+
+
